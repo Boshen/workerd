@@ -289,7 +289,8 @@ class TextDecoderStream {
     const decoder = new TextDecoder(
       label,
       (cppCompat ? cppDecoderOptions(options) : options) as
-        TextDecoderStreamOptions | undefined
+        | TextDecoderStreamOptions
+        | undefined
     );
     this.#decoder = decoder;
 

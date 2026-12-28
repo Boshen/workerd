@@ -63,7 +63,10 @@ type ClosurePrepEvent = {
   sig: string;
 };
 type LoadEvent =
-  string | ClosureAllocEvent | ClosureFreeEvent | ClosurePrepEvent;
+  | string
+  | ClosureAllocEvent
+  | ClosureFreeEvent
+  | ClosurePrepEvent;
 
 // This is the info about Dsos that we record in getMemoryPatched. Namely the load order and where
 // their metadata is allocated. It would be natural to also have dsoHandles in here, but we don't

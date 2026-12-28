@@ -125,8 +125,7 @@ function getIntOption(name: string, options: any): number | undefined {
 function getDSASignatureEncoding(options: any): number {
   if (typeof options === 'object') {
     const { dsaEncoding = 'der' } = options;
-    if (dsaEncoding === 'der')
-      return 0; // kSigEncDER;
+    if (dsaEncoding === 'der') return 0; // kSigEncDER;
     else if (dsaEncoding === 'ieee-p1363') return 1; // kSigEncP1363
     throw new ERR_INVALID_ARG_VALUE('options.dsaEncoding', dsaEncoding);
   }

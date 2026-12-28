@@ -47,7 +47,10 @@ interface ExceptionWithName {
 }
 
 type Exception =
-  ExceptionWithCode | ExceptionWithMessage | ExceptionWithName | string;
+  | ExceptionWithCode
+  | ExceptionWithMessage
+  | ExceptionWithName
+  | string;
 
 type TracingSpanStatusCode = 'unset' | 'ok' | 'error';
 

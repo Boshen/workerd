@@ -1155,8 +1155,8 @@ class WritableStream<W = unknown> {
 
     writableStreamFinishInFlightClose = (stream) => {
       // assert: in-flight close request is set (caller guarantee)
-      const request = stream
-        .#inFlightCloseRequest as PromiseWithResolversType<void>;
+      const request =
+        stream.#inFlightCloseRequest as PromiseWithResolversType<void>;
       stream.#inFlightCloseRequest = undefined;
       request.resolve();
       if (stream.#draining === true) return; // it stays 'errored'
@@ -1185,8 +1185,8 @@ class WritableStream<W = unknown> {
 
     writableStreamFinishInFlightCloseWithError = (stream, error) => {
       // assert: in-flight close request is set (caller guarantee)
-      const request = stream
-        .#inFlightCloseRequest as PromiseWithResolversType<void>;
+      const request =
+        stream.#inFlightCloseRequest as PromiseWithResolversType<void>;
       stream.#inFlightCloseRequest = undefined;
       request.reject(error);
       const abortRequest = stream.#pendingAbortRequest;
@@ -1843,7 +1843,8 @@ class WritableStreamDefaultController<
     if (hook === undefined) return undefined;
     try {
       return FunctionPrototypeCall(hook, this.#underlyingSink) as
-        Promise<void> | undefined;
+        | Promise<void>
+        | undefined;
     } catch (e) {
       return PromiseReject(e);
     }

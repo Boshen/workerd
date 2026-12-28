@@ -484,7 +484,8 @@ let controllerConsumerLeaving: (
 // consumer the source ends as when every consumer has drained.
 let controllerConsumerErrored: (
   controller:
-    ReadableStreamDefaultControllerType | ReadableByteStreamControllerType,
+    | ReadableStreamDefaultControllerType
+    | ReadableByteStreamControllerType,
   reason: unknown,
   isLastConsumer: boolean
 ) => Promise<void>;
@@ -1109,7 +1110,8 @@ function readBufferedSync<R>(
   controller: AnyReadableController | undefined
 ): ReadableStreamReadResult<R> | undefined {
   const result = consumer.tryReadSync(reader) as
-    ReadableStreamReadResult<R> | undefined;
+    | ReadableStreamReadResult<R>
+    | undefined;
   if (result === undefined) return undefined;
   // cpp-compat (RS-4, RS-5)
   if (controller !== undefined && !cppCompat) {
@@ -1692,7 +1694,8 @@ class ReadableStreamBYOBReader implements ReadableStreamBYOBReaderType {
     // pull.
     let submitting = true;
     let answeredFromQueue:
-      ReadableStreamReadResult<ArrayBufferView> | undefined;
+      | ReadableStreamReadResult<ArrayBufferView>
+      | undefined;
     const resolve = (result: ReadableStreamReadResult<ArrayBufferView>) => {
       if (cppCompat && descriptor.settledAtEndOfData) {
         // cpp-compat (RB-27): a read the end of the data settles fulfills
@@ -2398,7 +2401,8 @@ class QueuedControllerCore<T, R> {
         continue;
       }
       const cursor = getReadableStreamConsumer(owner) as
-        QueueCursorType<T, R> | undefined;
+        | QueueCursorType<T, R>
+        | undefined;
       if (
         cursor !== undefined &&
         getReadableStreamGetState(owner) === 'closed' &&
@@ -2427,7 +2431,8 @@ class QueuedControllerCore<T, R> {
     // drained, no consumer has, and the walk below would change nothing.
     if (readBy !== undefined) {
       const cursor = getReadableStreamConsumer(readBy) as
-        QueueCursorType<T, R> | undefined;
+        | QueueCursorType<T, R>
+        | undefined;
       if (cursor !== undefined && !this.#isDrained(cursor)) return;
     }
     // A stream whose cursor has reached the close sentinel transitions to
@@ -2452,7 +2457,8 @@ class QueuedControllerCore<T, R> {
     const closing: ReadableStream<R>[] = [this.#stream];
     let ended = true;
     const parentCursor = getReadableStreamConsumer(this.#stream) as
-      QueueCursorType<T, R> | undefined;
+      | QueueCursorType<T, R>
+      | undefined;
     if (parentCursor !== undefined) {
       if (!this.#isDrained(parentCursor)) return;
     } else {
@@ -2461,7 +2467,8 @@ class QueuedControllerCore<T, R> {
       for (let i = 0; i < owners.length; i++) {
         const owner = owners[i] as ReadableStream<R>;
         const cursor = getReadableStreamConsumer(owner) as
-          QueueCursorType<T, R> | undefined;
+          | QueueCursorType<T, R>
+          | undefined;
         if (cursor === undefined) continue;
         if (this.#isDrained(cursor)) {
           ArrayPrototypePush(closing, owner);
@@ -2482,7 +2489,8 @@ class QueuedControllerCore<T, R> {
     for (let i = 0; i < moved.length; i++) {
       const stream = moved[i] as ReadableStream<R>;
       const cursor = getReadableStreamConsumer(stream) as
-        QueueCursorType<T, R> | undefined;
+        | QueueCursorType<T, R>
+        | undefined;
       if (cursor?.settlesCloseLate === true) {
         // cpp-compat (RB-27): after the reads the close answered.
         queueReaction(() => {
@@ -2810,7 +2818,8 @@ class ReadableStreamDefaultController<
     // This must be checked BEFORE size() to avoid reentrant reads from
     // inside size() being fulfilled eagerly by the queue notification.
     const cursor = getReadableStreamConsumer(this.#stream) as
-      QueueCursorType<R, R> | undefined;
+      | QueueCursorType<R, R>
+      | undefined;
     if (
       cursor !== undefined &&
       cursor.hasPendingRead &&
@@ -2872,7 +2881,8 @@ class ReadableStreamDefaultController<
     // A waiting read takes the chunk directly, as it would from the queue.
     const stream = this.#stream;
     const cursor = getReadableStreamConsumer(stream) as
-      QueueCursorType<R, R> | undefined;
+      | QueueCursorType<R, R>
+      | undefined;
     if (
       cursor !== undefined &&
       cursor.hasPendingRead &&
@@ -3304,7 +3314,8 @@ class ReadableByteStreamController implements ReadableByteStreamControllerType {
       // set). Otherwise the source must fall back to enqueue(). The
       // request object is cached for identity until invalidated.
       const cursor = this.#core.queue.singleCursor as
-        ByteStreamCursorType | undefined;
+        | ByteStreamCursorType
+        | undefined;
       if (cursor === undefined) return null;
       const view = cursor.pendingPullIntoView;
       const head = cursor.headPullInto;
@@ -3455,7 +3466,8 @@ class ReadableByteStreamController implements ReadableByteStreamControllerType {
       !released.settledAtEndOfData &&
       !pullIntoBufferCovers(released);
     const cursor = this.#core.queue.singleCursor as
-      ByteStreamCursorType | undefined;
+      | ByteStreamCursorType
+      | undefined;
     const head: PullIntoDescriptor | undefined = cursor?.headPullInto;
     if (
       releasedDetached ||

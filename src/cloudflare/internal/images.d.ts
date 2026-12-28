@@ -186,7 +186,10 @@ type ImageMetadataFilterOperators = {
 };
 
 type ImageMetadataFilterValue =
-  string | number | boolean | ImageMetadataFilterOperators;
+  | string
+  | number
+  | boolean
+  | ImageMetadataFilterOperators;
 
 interface ImageListFilter {
   metadata?: Record<string, ImageMetadataFilterValue>;

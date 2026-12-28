@@ -202,7 +202,8 @@ export type SocketOptions = {
   emitClose?: boolean;
   signal?: AbortSignal;
   onread?:
-    ({ callback?: () => Uint8Array; buffer?: Uint8Array } & OnReadOpts) | null;
+    | ({ callback?: () => Uint8Array; buffer?: Uint8Array } & OnReadOpts)
+    | null;
 };
 
 export type BoundSocketOptions = {
@@ -750,7 +751,9 @@ export declare class Socket extends _Socket {
   [kTimeout]: Socket | null | undefined;
   [kBuffer]: null | boolean;
   [kBufferCb]:
-    null | undefined | ((len?: number, buf?: Buffer) => boolean | Uint8Array);
+    | null
+    | undefined
+    | ((len?: number, buf?: Buffer) => boolean | Uint8Array);
   [kBufferGen]: null | (() => undefined | Uint8Array);
   // For an onread buffer: each view the caller has handed to the read loop,
   // mapped to the loop's view over the backing store that view's BYOB read

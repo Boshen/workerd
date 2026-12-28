@@ -171,7 +171,8 @@ function snapshotChunk(chunk: unknown): Uint8Array | undefined {
 }
 
 type SnapshotEntry =
-  { ok: true; copied: Uint8Array | undefined } | { ok: false; error: unknown };
+  | { ok: true; copied: Uint8Array | undefined }
+  | { ok: false; error: unknown };
 
 interface CodecPair {
   readable: ReadableStreamType<Uint8Array>;

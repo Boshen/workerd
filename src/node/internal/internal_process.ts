@@ -446,7 +446,9 @@ export function emitWarning(
 // import 'node:process' directly rather, as _eventsProcess is only guaranteed
 // to be available when that has been imported.
 export let _process:
-  typeof legacyProcessType | typeof publicProcessType | undefined;
+  | typeof legacyProcessType
+  | typeof publicProcessType
+  | undefined;
 export function _setEventsProcess(
   process: typeof legacyProcessType | typeof publicProcessType
 ): void {

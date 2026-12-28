@@ -61,7 +61,9 @@ const kStrict = 1;
 // Strict comparison that does not require both sides to share a prototype.
 const kStrictWithoutPrototypes = 2;
 type CompareMode =
-  typeof kLoose | typeof kStrict | typeof kStrictWithoutPrototypes;
+  | typeof kLoose
+  | typeof kStrict
+  | typeof kStrictWithoutPrototypes;
 
 const kNoIterator = 0;
 const kIsArray = 1;
