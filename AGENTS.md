@@ -233,7 +233,7 @@ This project generally follows the [KJ Style Guide](https://github.com/capnproto
 
 - **C++ standard**: C++23 (`-std=c++23`)
 - **C++ file extensions**: `.c++` / `.h` (not `.cpp`); test suffix `-test` (hyphenated)
-- **Formatting**: `just format` runs clang-format + prettier + ruff + buildifier + rustfmt;
+- **Formatting**: `just format` runs clang-format + oxfmt + ruff + buildifier + rustfmt;
   use `just format <path>...` for specific files or `just format-head` for files changed since
   `HEAD~`
 - **Pre-commit hook**: `githooks/pre-commit`, enabled with `git config core.hooksPath githooks`;

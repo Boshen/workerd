@@ -93,12 +93,6 @@ capnp_es_bins.capnpc_ts_binary(
     visibility = ["//visibility:public"],
 )
 
-js_library(
-    name = "prettierrc",
-    srcs = [":.prettierrc.json"],
-    visibility = ["//build/deps/formatters:__pkg__"],
-)
-
 # Platform definition for using clang-cl on Windows
 platform(
     name = "x64_windows-clang-cl",

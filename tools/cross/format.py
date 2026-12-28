@@ -351,13 +351,6 @@ def _save_tool_cache(
         raise
 
 
-def _required_tools(names: set[str]) -> set[str]:
-    required = set(names)
-    if "prettier" in required:
-        required.add("node")
-    return required
-
-
 def _prepare_formatters(
     names: set[str], tools_manifest: Path | None = None
 ) -> dict[str, Path]:
@@ -371,7 +364,6 @@ def _prepare_formatters(
     if not names:
         return {}
 
-    required = _required_tools(names)
     if tools_manifest is not None:
         tools = _load_tools_manifest(tools_manifest)
     else:
@@ -379,7 +371,7 @@ def _prepare_formatters(
         digest = _manifest_digest()
         cache_file = output_base / "formatters-cache.json"
         tools = _load_tool_cache(cache_file, digest)
-        if not (required <= tools.keys()):
+        if not (names <= tools.keys()):
             with tempfile.TemporaryDirectory() as tmp:
                 bep_path = Path(tmp) / "bep.json"
                 subprocess.run(
@@ -397,7 +389,7 @@ def _prepare_formatters(
             tools = _load_tools_manifest(manifest_path)
             _save_tool_cache(cache_file, digest, tools)
 
-    if missing := sorted(required - tools.keys()):
+    if missing := sorted(names - tools.keys()):
         raise RuntimeError(
             f"Formatter manifest is missing required tools: {', '.join(missing)}"
         )
@@ -428,12 +420,12 @@ def clang_format(
     )
 
 
-def prettier(files: list[Path], tools: dict[str, Path], check: bool = False) -> bool:
+def oxfmt(files: list[Path], tools: dict[str, Path], check: bool = False) -> bool:
     mode = "--check" if check else "--write"
-    cmd = [tools["node"], tools["prettier"], "--log-level=warn", mode]
-    return _run_parallel(
-        lambda args: subprocess.run(args, cwd=ROOT), files, cmd, max_workers=8
-    )
+    # The config may ignore every given file, which oxfmt otherwise reports as an error.
+    cmd = [tools["oxfmt"], mode, "--no-error-on-unmatched-pattern"]
+    result = subprocess.run([*cmd, *files], cwd=ROOT)
+    return result.returncode == 0
 
 
 def buildifier(files: list[Path], tools: dict[str, Path], check: bool = False) -> bool:
@@ -516,7 +508,7 @@ class FormatConfig:
 
 FORMATTERS = {
     "clang-format": clang_format,
-    "prettier": prettier,
+    "oxfmt": oxfmt,
     "ruff": ruff,
     "buildifier": buildifier,
     "rustfmt": rustfmt,

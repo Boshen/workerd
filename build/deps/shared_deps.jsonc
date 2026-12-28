@@ -77,6 +77,38 @@
       "build_file_content": "filegroup(name='file', srcs=['ruff'], visibility=['//visibility:public'])",
       "freeze_version": "0.12.1"
     },
+    //oxfmt
+    // Version is frozen to keep formatting consistent.
+    {
+      "name": "oxfmt-darwin-arm64",
+      "type": "github_release",
+      "owner": "oxc-project",
+      "repo": "oxc",
+      "file_regex": "^oxfmt-aarch64-apple-darwin.tar.gz$",
+      "strip_prefix": "",
+      "build_file_content": "filegroup(name='file', srcs=['oxfmt-aarch64-apple-darwin'], visibility=['//visibility:public'])",
+      "freeze_version": "oxfmt_v0.84.0"
+    },
+    {
+      "name": "oxfmt-linux-arm64",
+      "type": "github_release",
+      "owner": "oxc-project",
+      "repo": "oxc",
+      "file_regex": "^oxfmt-aarch64-unknown-linux-gnu.tar.gz$",
+      "strip_prefix": "",
+      "build_file_content": "filegroup(name='file', srcs=['oxfmt-aarch64-unknown-linux-gnu'], visibility=['//visibility:public'])",
+      "freeze_version": "oxfmt_v0.84.0"
+    },
+    {
+      "name": "oxfmt-linux-amd64",
+      "type": "github_release",
+      "owner": "oxc-project",
+      "repo": "oxc",
+      "file_regex": "^oxfmt-x86_64-unknown-linux-gnu.tar.gz$",
+      "strip_prefix": "",
+      "build_file_content": "filegroup(name='file', srcs=['oxfmt-x86_64-unknown-linux-gnu'], visibility=['//visibility:public'])",
+      "freeze_version": "oxfmt_v0.84.0"
+    },
     //clang-format
     // Version is frozen to keep formatting consistent.
     {

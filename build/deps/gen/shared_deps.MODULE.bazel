@@ -76,6 +76,39 @@ http.file(
 )
 use_repo(http, "clang-format-linux-arm64")
 
+# oxfmt-darwin-arm64
+http.archive(
+    name = "oxfmt-darwin-arm64",
+    build_file_content = "filegroup(name='file', srcs=['oxfmt-aarch64-apple-darwin'], visibility=['//visibility:public'])",
+    sha256 = "d3d58f282033233f1cba71b52839098ce4ae27699fa62ab93e71c3f61538d01e",
+    strip_prefix = "",
+    type = "tgz",
+    url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-aarch64-apple-darwin.tar.gz",
+)
+use_repo(http, "oxfmt-darwin-arm64")
+
+# oxfmt-linux-amd64
+http.archive(
+    name = "oxfmt-linux-amd64",
+    build_file_content = "filegroup(name='file', srcs=['oxfmt-x86_64-unknown-linux-gnu'], visibility=['//visibility:public'])",
+    sha256 = "7e80198fcf4a3f93989615cea0d0d3f06987dd71595a676f9c92330571e44ade",
+    strip_prefix = "",
+    type = "tgz",
+    url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-x86_64-unknown-linux-gnu.tar.gz",
+)
+use_repo(http, "oxfmt-linux-amd64")
+
+# oxfmt-linux-arm64
+http.archive(
+    name = "oxfmt-linux-arm64",
+    build_file_content = "filegroup(name='file', srcs=['oxfmt-aarch64-unknown-linux-gnu'], visibility=['//visibility:public'])",
+    sha256 = "b7d94cac8eaa08a7c2cb5ead923e468f04867355e1eb0fdf428cde39ab8d8143",
+    strip_prefix = "",
+    type = "tgz",
+    url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-aarch64-unknown-linux-gnu.tar.gz",
+)
+use_repo(http, "oxfmt-linux-arm64")
+
 # ruff-darwin-arm64
 http.archive(
     name = "ruff-darwin-arm64",

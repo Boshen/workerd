@@ -12,17 +12,17 @@
   {
     "directory": "src",
     "globs": ["*.js", "*.ts", "*.cjs", "*.ejs", "*.mjs"],
-    "formatter": "prettier"
+    "formatter": "oxfmt"
   },
   {
     "directory": "fuzzilli",
     "globs": ["*.js"],
-    "formatter": "prettier"
+    "formatter": "oxfmt"
   },
   {
     "directory": "src",
     "globs": ["*.json", "*.jsonc"],
-    "formatter": "prettier"
+    "formatter": "oxfmt"
   },
   {
     "directory": ".",

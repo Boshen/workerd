@@ -25,6 +25,5 @@ bazel test  --test_output=all //src/cloudflare:cloudflare@eslint
 You need to format your code before opening a pull request, otherwise the CI will fail:
 
 ```
-prettier src/cloudflare -w
-prettier types/defines -w
+just format
 ```

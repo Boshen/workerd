@@ -32,8 +32,7 @@ class FormatterToolsTest(unittest.TestCase):
                 rel_manifest,
                 {
                     "clang-format": "bazel-out/k8-dbg/bin/build/deps/formatters/clang-format",
-                    "node": "external/+node+nodejs/bin/node",
-                    "prettier": "bazel-out/k8-dbg/bin/node_modules/prettier/bin/prettier.cjs",
+                    "oxfmt": "bazel-out/k8-dbg/bin/build/deps/formatters/oxfmt",
                 },
             )
             runfiles_link = root / "runfiles/_main/build/deps/formatters/tools.json"
@@ -46,9 +45,8 @@ class FormatterToolsTest(unittest.TestCase):
                 {
                     "clang-format": execroot
                     / "bazel-out/k8-dbg/bin/build/deps/formatters/clang-format",
-                    "node": execroot / "external/+node+nodejs/bin/node",
-                    "prettier": execroot
-                    / "bazel-out/k8-dbg/bin/node_modules/prettier/bin/prettier.cjs",
+                    "oxfmt": execroot
+                    / "bazel-out/k8-dbg/bin/build/deps/formatters/oxfmt",
                 },
             )
 
@@ -120,7 +118,7 @@ class FormatterToolsTest(unittest.TestCase):
             )
 
             with self.assertRaises(RuntimeError):
-                formatter._prepare_formatters({"prettier"}, tools_manifest=manifest)
+                formatter._prepare_formatters({"oxfmt"}, tools_manifest=manifest)
 
     def test_load_tools_manifest_rejects_malformed_json_or_schema(self):
         with tempfile.TemporaryDirectory() as tmp:

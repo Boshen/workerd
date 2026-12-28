@@ -1,5 +1,4 @@
 load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
-load("@npm//:prettier/package_json.bzl", prettier = "bin")
 load("@platforms//host:constraints.bzl", "HOST_CONSTRAINTS")
 load(":tools.bzl", "formatter_tools")
 
@@ -57,6 +56,19 @@ native_binary(
 )
 
 native_binary(
+    name = "oxfmt@rule",
+    src = select({
+        ":linux_amd64": "@oxfmt-linux-amd64//:file",
+        ":linux_arm64": "@oxfmt-linux-arm64//:file",
+        ":darwin_arm64": "@oxfmt-darwin-arm64//:file",
+        "//conditions:default": "@oxfmt-linux-amd64//:file",
+    }),
+    out = "oxfmt",
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
+
+native_binary(
     name = "ruff@rule",
     src = select({
         ":linux_amd64": "@ruff-linux-amd64//:file",
@@ -99,30 +111,14 @@ native_binary(
 
 formatter_tools(
     name = "tools",
-    prettier = "@@//:node_modules/prettier",
     tags = ["manual"],
     target_compatible_with = HOST_CONSTRAINTS,
     tools = {
         ":buildifier@rule": "buildifier",
         ":clang-format@rule": "clang-format",
+        ":oxfmt@rule": "oxfmt",
         ":ruff@rule": "ruff",
         ":rustfmt@rule": "rustfmt",
-        "@nodejs//:node_bin": "node",
     },
     visibility = ["//visibility:public"],
-)
-
-prettier.prettier_binary(
-    name = "prettier@rule",
-    # Include this js_library and its dependencies in the runfiles (runtime dependencies)
-    data = ["//:prettierrc"],
-    # Allow the binary to be run outside bazel
-    env = {"BAZEL_BINDIR": "."},
-    fixed_args = [
-        # `require` statements in the config file will be resolved relative to its location
-        # Therefore to make it hermetic, prettier must be pointed at the copy of the config file
-        # in the runfiles folder rather than the one in the source folder.
-        "--config=\"$$JS_BINARY__RUNFILES\"/$(rlocationpath //:prettierrc)",
-        "--log-level=warn",
-    ],
 )

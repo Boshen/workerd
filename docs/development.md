@@ -139,7 +139,7 @@ Bazel rejects the config's aspect when it is added twice.
 
 ## Formatting and Linting
 
-`just format` formats the repository using clang-format, prettier, ruff, buildifier, and rustfmt.
+`just format` formats the repository using clang-format, oxfmt, ruff, buildifier, and rustfmt.
 `tools/cross/format.json` defines which formatter applies to which files.
 
 ```sh

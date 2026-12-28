@@ -2,7 +2,7 @@ This document provides a checklist for reviewing JavaScript and TypeScript code 
 
 - ESLint config: `../../tools/base.eslint.config.mjs`
 - TypeScript config: `../../tools/base.tsconfig.json`
-- Prettier config: `../../.prettierrc.json`
+- Oxfmt config: `../../.oxfmtrc.json`
 
 Many conventions below are enforced by ESLint and the TypeScript compiler. The checklist focuses
 on what automated tools miss and on verifying that enforced rules are not being bypassed with

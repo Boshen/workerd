@@ -79,6 +79,6 @@ synthesis step directly.
 
 ## Rules
 
-- **The formatter owns formatting.** `just format` runs clang-format, prettier, ruff, buildifier and rustfmt. Never report whitespace, line wrapping, or brace placement that a formatter would fix.
+- **The formatter owns formatting.** `just format` runs clang-format, oxfmt, ruff, buildifier and rustfmt. Never report whitespace, line wrapping, or brace placement that a formatter would fix.
 - **Convention, not preference.** Report what a guide states. If you find yourself arguing from taste, drop it.
 - **Report nothing if there is nothing.** An empty findings list with a good `Cleared:` line is a successful review. Do not invent findings to look thorough.
