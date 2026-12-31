@@ -283,7 +283,7 @@ class RoundTripTest(unittest.TestCase):
             with self.subTest(file=path.name):
                 doc = loads(path.read_text())
                 self.assertTrue(doc.comments.members)
-                # Not byte for byte: these are formatted by prettier, which
+                # Not byte for byte: these are formatted by oxfmt, which
                 # keeps short arrays on one line, while json always breaks them.
                 reread = loads(dumps(doc))
                 self.assertEqual(reread.data, doc.data)
