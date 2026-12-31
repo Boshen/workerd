@@ -60,7 +60,9 @@ native_binary(
     src = select({
         ":linux_amd64": "@oxfmt-linux-amd64//:file",
         ":linux_arm64": "@oxfmt-linux-arm64//:file",
+        ":darwin_amd64": "@oxfmt-darwin-amd64//:file",
         ":darwin_arm64": "@oxfmt-darwin-arm64//:file",
+        ":windows_amd64": "@oxfmt-windows-amd64//:file",
         "//conditions:default": "@oxfmt-linux-amd64//:file",
     }),
     out = "oxfmt",

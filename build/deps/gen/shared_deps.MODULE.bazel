@@ -76,6 +76,17 @@ http.file(
 )
 use_repo(http, "clang-format-linux-arm64")
 
+# oxfmt-darwin-amd64
+http.archive(
+    name = "oxfmt-darwin-amd64",
+    build_file_content = "filegroup(name='file', srcs=['oxfmt-x86_64-apple-darwin'], visibility=['//visibility:public'])",
+    sha256 = "fd97bbcffd70ed8da3d676f63949362d06889ea4f8d517b6c5f79680d8c462c2",
+    strip_prefix = "",
+    type = "tgz",
+    url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-x86_64-apple-darwin.tar.gz",
+)
+use_repo(http, "oxfmt-darwin-amd64")
+
 # oxfmt-darwin-arm64
 http.archive(
     name = "oxfmt-darwin-arm64",
@@ -108,6 +119,17 @@ http.archive(
     url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-aarch64-unknown-linux-gnu.tar.gz",
 )
 use_repo(http, "oxfmt-linux-arm64")
+
+# oxfmt-windows-amd64
+http.archive(
+    name = "oxfmt-windows-amd64",
+    build_file_content = "filegroup(name='file', srcs=['oxfmt-x86_64-pc-windows-msvc.exe'], visibility=['//visibility:public'])",
+    sha256 = "ee8a9c0e082869e87d5586698c0a062bc675bf91631383cb0ab189b520ba671d",
+    strip_prefix = "",
+    type = "zip",
+    url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-x86_64-pc-windows-msvc.zip",
+)
+use_repo(http, "oxfmt-windows-amd64")
 
 # ruff-darwin-arm64
 http.archive(

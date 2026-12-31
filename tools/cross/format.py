@@ -424,8 +424,10 @@ def oxfmt(files: list[Path], tools: dict[str, Path], check: bool = False) -> boo
     mode = "--check" if check else "--write"
     # The config may ignore every given file, which oxfmt otherwise reports as an error.
     cmd = [tools["oxfmt"], mode, "--no-error-on-unmatched-pattern"]
-    result = subprocess.run([*cmd, *files], cwd=ROOT)
-    return result.returncode == 0
+    # Oxfmt is multithreaded. Splitting the files keeps each command below Windows' length limit.
+    return _run_parallel(
+        lambda args: subprocess.run(args, cwd=ROOT), files, cmd, max_workers=8
+    )
 
 
 def buildifier(files: list[Path], tools: dict[str, Path], check: bool = False) -> bool:

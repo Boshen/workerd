@@ -80,6 +80,16 @@
     //oxfmt
     // Version is frozen to keep formatting consistent.
     {
+      "name": "oxfmt-darwin-amd64",
+      "type": "github_release",
+      "owner": "oxc-project",
+      "repo": "oxc",
+      "file_regex": "^oxfmt-x86_64-apple-darwin.tar.gz$",
+      "strip_prefix": "",
+      "build_file_content": "filegroup(name='file', srcs=['oxfmt-x86_64-apple-darwin'], visibility=['//visibility:public'])",
+      "freeze_version": "oxfmt_v0.84.0"
+    },
+    {
       "name": "oxfmt-darwin-arm64",
       "type": "github_release",
       "owner": "oxc-project",
@@ -107,6 +117,16 @@
       "file_regex": "^oxfmt-x86_64-unknown-linux-gnu.tar.gz$",
       "strip_prefix": "",
       "build_file_content": "filegroup(name='file', srcs=['oxfmt-x86_64-unknown-linux-gnu'], visibility=['//visibility:public'])",
+      "freeze_version": "oxfmt_v0.84.0"
+    },
+    {
+      "name": "oxfmt-windows-amd64",
+      "type": "github_release",
+      "owner": "oxc-project",
+      "repo": "oxc",
+      "file_regex": "^oxfmt-x86_64-pc-windows-msvc.zip$",
+      "strip_prefix": "",
+      "build_file_content": "filegroup(name='file', srcs=['oxfmt-x86_64-pc-windows-msvc.exe'], visibility=['//visibility:public'])",
       "freeze_version": "oxfmt_v0.84.0"
     },
     //clang-format
